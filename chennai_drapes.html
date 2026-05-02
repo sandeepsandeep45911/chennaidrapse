@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chennai Drapes – Pure Elegance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFFFFF;
+      --rust: #993C1D;
+      --rust-light: #F0997B;
+      --rust-dark: #711F0C;
+      --charcoal: #2C2A27;
+      --muted: #7A7570;
+      --border: #E8E2DA;
+      --card-bg: #F5F0E8;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-cta {
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      background: var(--charcoal);
+      color: var(--warm-white);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--rust); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 48px 80px;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 56px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--charcoal);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rust);
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 13px 32px;
+      background: var(--charcoal);
+      color: var(--warm-white);
+      border: none;
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--rust); }
+    .btn-outline {
+      padding: 13px 32px;
+      background: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--warm-white); }
+
+    /* MARQUEE BANNER */
+    .marquee-wrap {
+      background: var(--charcoal);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .marquee-dot { color: var(--rust-light); }
+
+    /* SECTION COMMONS */
+    section { padding: 72px 48px; }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--charcoal);
+    }
+
+    /* COLLECTIONS */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .collection-card {
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .collection-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .card-visual {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+    }
+    .saree-bg   { background: #FAEDE7; }
+    .kurti-bg   { background: #E8F0FA; }
+    .lehenga-bg { background: #F6E9F4; }
+    .anarkali-bg { background: #E8F5EE; }
+    .card-info { padding: 16px 18px 18px; border-top: 1px solid var(--border); }
+    .card-name { font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+    .card-desc { font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+    .card-link { font-size: 12px; color: var(--rust); letter-spacing: 0.05em; text-transform: uppercase; display: inline-block; margin-top: 10px; text-decoration: none; }
+    .card-link:hover { color: var(--rust-dark); }
+
+    /* OFFER STRIP */
+    .offer-strip {
+      background: var(--rust);
+      padding: 22px 48px;
+      text-align: center;
+    }
+    .offer-strip p {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--warm-white);
+      font-weight: 500;
+    }
+    .offer-strip span {
+      font-weight: 600;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+
+    /* FEATURES */
+    .features-section { background: var(--warm-white); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .feature-box {
+      text-align: center;
+      padding: 28px 20px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--cream);
+    }
+    .feature-icon { font-size: 28px; margin-bottom: 14px; }
+    .feature-name { font-family: var(--serif); font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+    .feature-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    .testi-section { background: var(--card-bg); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 24px;
+    }
+    .testi-stars { color: #BA7517; font-size: 14px; margin-bottom: 12px; }
+    .testi-quote {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--charcoal);
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .testi-author { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-section { text-align: center; }
+    .contact-section > p { font-size: 16px; color: var(--muted); max-width: 420px; margin: 0 auto 28px; }
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .chip {
+      font-size: 13px;
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      background: var(--warm-white);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 24px 48px;
+      background: var(--charcoal);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .footer-links a:hover { color: var(--rust-light); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 24px 48px; }
+      .hero h1 { font-size: 38px; }
+      section { padding: 48px 20px; }
+      .offer-strip { padding: 18px 20px; }
+      footer { padding: 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Chennai Drapes</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Traditional · Elegant · Modern</p>
+  <h1>Dress Her in<br><em>Pure Elegance</em></h1>
+  <p>Explore our curated collection of sarees, kurtis, lehengas & more — handpicked for the modern Indian woman.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Explore Collections</button>
+    <button class="btn-outline">New Arrivals</button>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Free Shipping Above ₹999</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">100% Authentic Fabrics</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Easy 7-Day Returns</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cash on Delivery Available</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Exclusive Festive Offers</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">WhatsApp Support</span>
+    <span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Free Shipping Above ₹999</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">100% Authentic Fabrics</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Easy 7-Day Returns</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cash on Delivery Available</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Exclusive Festive Offers</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">WhatsApp Support</span>
+    <span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <p class="section-label">Shop by Category</p>
+  <h2 class="section-heading">Our Collections</h2>
+  <div class="collections-grid">
+    <div class="collection-card">
+      <div class="card-visual saree-bg">🥻</div>
+      <div class="card-info">
+        <p class="card-name">Sarees</p>
+        <p class="card-desc">Silk, Cotton, Chiffon & more</p>
+        <a class="card-link" href="#">View All →</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="card-visual kurti-bg">👗</div>
+      <div class="card-info">
+        <p class="card-name">Kurtis</p>
+        <p class="card-desc">Casual & festive wear</p>
+        <a class="card-link" href="#">View All →</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="card-visual lehenga-bg">✨</div>
+      <div class="card-info">
+        <p class="card-name">Lehengas</p>
+        <p class="card-desc">Bridal & party wear</p>
+        <a class="card-link" href="#">View All →</a>
+      </div>
+    </div>
+    <div class="collection-card">
+      <div class="card-visual anarkali-bg">🌸</div>
+      <div class="card-info">
+        <p class="card-name">Anarkali Suits</p>
+        <p class="card-desc">Ethnic & traditional</p>
+        <a class="card-link" href="#">View All →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER STRIP -->
+<div class="offer-strip">
+  <p>Use code <span>DRAPES20</span> for 20% off on your first order &nbsp;·&nbsp; Limited time offer</p>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="features-section">
+  <p class="section-label">Why Chennai Drapes</p>
+  <h2 class="section-heading">Our Promise to You</h2>
+  <div class="features-grid">
+    <div class="feature-box">
+      <div class="feature-icon">🧵</div>
+      <p class="feature-name">Premium Fabrics</p>
+      <p class="feature-text">Sourced from top weavers across Tamil Nadu & India</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">🚚</div>
+      <p class="feature-name">Fast Delivery</p>
+      <p class="feature-text">Pan-India shipping with real-time tracking updates</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">🔄</div>
+      <p class="feature-name">Easy Returns</p>
+      <p class="feature-text">No questions asked 7-day return policy</p>
+    </div>
+    <div class="feature-box">
+      <div class="feature-icon">💬</div>
+      <p class="feature-name">WhatsApp Support</p>
+      <p class="feature-text">Styling help & order updates via chat</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testi-section">
+  <p class="section-label">Customer Reviews</p>
+  <h2 class="section-heading">What Our Customers Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-quote">"The Kanjivaram saree I ordered was absolutely stunning. Quality is top-notch and delivery was quick!"</p>
+      <p class="testi-author">Priya R., Chennai</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-quote">"Ordered a lehenga for my sister's wedding. Everyone complimented the fabric. Will definitely order again."</p>
+      <p class="testi-author">Meena S., Coimbatore</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-quote">"Amazing collection and great customer support on WhatsApp. Helped me pick the right size too!"</p>
+      <p class="testi-author">Divya K., Tiruppur</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-heading">We'd Love to Hear from You</h2>
+  <p>Have questions or want to place a custom order? We're just a message away.</p>
+  <div class="contact-chips">
+    <span class="chip">📞 +91 98765 43210</span>
+    <span class="chip">📍 Chennai, Tamil Nadu</span>
+    <span class="chip">💬 WhatsApp Us</span>
+    <span class="chip">✉️ hello@chennaidrapes.com</span>
+  </div>
+  <button class="btn-primary">Send an Enquiry</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Chennai Drapes. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Shipping Policy</a>
+    <a href="#">Returns</a>
+    <a href="#">Instagram</a>
+  </div>
+</footer>
+
+</body>
+</html>
